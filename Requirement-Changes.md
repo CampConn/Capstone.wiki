@@ -17,7 +17,7 @@
 ### Proposed Changes
 
 * The pictures of the arm will monoscopic (instead of stereoscopic pairs).
-* Nearest neighbor groupings are based on timestamp (edit: and the arm's apparent position).
+* Nearest neighbor groupings are based on timestamp and the arm's apparent position.
 * ~~Rather than having a unique sub-implementation for each nearest neighbor group, each nearest neighbor group has an index that can be used as an extra dimension for a data point.
 For example, image A of group 4 would define a data point as (234, 135, 98, 4) [red, green, blue, nearest neighbor group index].~~ (It might be faster for training to simply have data points have three components).
 * There will be a provided rough pose which can be transformed into a rectangle (subspace within the image). Every pixel within the rectangle needs to be predicted. Every pixel outside of the rectangle will be assumed true negative.
