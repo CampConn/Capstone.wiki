@@ -22,6 +22,6 @@
 For example, image A of group 4 would define a data point as (234, 135, 98, 4) [red, green, blue, nearest neighbor group index].
 * There will be a provided rough pose which can be transformed into a rectangle (subspace within the image). Every pixel within the rectangle needs to be predicted. Every pixel outside of the rectangle will be assumed true negative.
 * False positives are worse than false negatives. (Is this accurate?)
-* The best method should have at least 90% accuracy across the whole image.
-* Accuracy is defined as number of true positives plus true negatives divided by total pixels. ```float accuracy = ((truePositives + trueNegatives) / totalPixels)```.
+* The best method should have at least 90% accuracy across the whole image. Verification of this will require 10% of pixels (randomly distributed across the image) to be left out of a training set and used for testing.
+* Accuracy is defined as number of true positives plus true negatives divided by total pixels. ```float accuracy = ((truePositives + trueNegatives) / totalPixels);```.
 * The platform any implementation is designed for doesn't matter.
