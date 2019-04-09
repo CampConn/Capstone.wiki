@@ -16,13 +16,11 @@
 
 ### Proposed Changes
 
-* The pictures of the arm will monoscopic (instead of stereoscopic pairs).
-* Nearest neighbor groupings are based on timestamp and the arm's apparent position.
-* ~~Rather than having a unique sub-implementation for each nearest neighbor group, each nearest neighbor group has an index that can be used as an extra dimension for a data point.
-For example, image A of group 4 would define a data point as (234, 135, 98, 4) [red, green, blue, nearest neighbor group index].~~ (It might be faster for training to simply have data points have three components).
-* There will be a provided rough pose which can be transformed into a rectangle (subspace within the image). Every pixel within the rectangle needs to be predicted. Every pixel outside of the rectangle will be assumed true negative.
-* False positives are worse than false negatives. (Is this accurate?)
-* The best method should have at least 90% accuracy across the whole image. Verification of this will require 10% of pixels (randomly distributed across the image) to be left out of a training set and used for testing.
-* Accuracy is defined as number of true positives plus true negatives divided by total pixels. ```float accuracy = ((truePositives + trueNegatives) / totalPixels);```.
-* The platform any implementation is designed for doesn't matter.
-* Clarification: ~~While there are 21 nearest neighbor groups based on time stamp, implementations can combine groups. For example, SVM could combine the 21 nearest neighbor groups into 7 nearest neighbor groups and have 7 sub-implementations (unique SVMs) for each group.~~ (edit: is this even necessary to clarify? I don't think the original requirements specified the number of nearest-neighbor groups. We could just do it and not specify the change in the requirements)
+* The pictures of the arm will monoscopic (instead of stereoscopic pairs). (This updates [3.1].)
+* Nearest neighbor groupings are based on timestamp and the arm's apparent position. (This updates [3.1].)
+* There will be a provided rough pose which can be transformed into a rectangle (subspace within the image). Every pixel within the rectangle needs to be predicted. Every pixel outside of the rectangle will be assumed true negative. (This is a new requirement to improve accuracy).
+* False positives are worse than false negatives. (Is this accurate? Would update [4].)
+* The best method should have at least 90% accuracy across the whole image. Verification of this will require 10% of pixels (randomly distributed across the image) to be left out of a training set and used for testing. (This updates [3.2] and clarifies [3.1]).
+* Accuracy is defined as number of true positives plus true negatives divided by total pixels. (This clarifies [3.2]).
+```float accuracy = ((truePositives + trueNegatives) / totalPixels);```
+* The platform any implementation is designed for doesn't matter. (This a general clarification).
