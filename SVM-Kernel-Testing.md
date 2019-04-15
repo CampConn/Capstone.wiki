@@ -7,20 +7,20 @@ This performance was the case even with overfitted data (10,000 points).
 
 ### Attempt 1
 
-Kernel = RBF (default)
-Gamma = Auto (default)
-Testing on training image: 99% accuracy
-Worst Test Result: 78% accuracy
-(In the rectangle: 38% accuracy)
+* Kernel = RBF (default)
+* Gamma = Auto (default)
+* Testing on training image: 99% accuracy
+* Worst Test Result: 78% accuracy
+* (In the rectangle: 38% accuracy)
 
 ### Attempt 2
 
-Kernel = RBF (default)
-Gamma = Scale
-Cache_size = 500
-Testing on training image: 97% accuracy
-Best test result: 92% accuracy
-Worst test result: 74% accuracy
+* Kernel = RBF (default)
+* Gamma = Scale
+* Cache_size = 500
+* Testing on training image: 97% accuracy
+* Best test result: 92% accuracy
+* Worst test result: 74% accuracy
 
 I'm going to only record results based on inside the rectangle.
 
@@ -35,10 +35,10 @@ Also, it took 29,028 iterations to learn.
 
 ### Attempt 4
 
-Kernel = Linear
-Testing on training image: 96% accuracy
-Best test result: 95% accuracy
-Worst test result: 76% accuracy
+* Kernel = Linear
+* Testing on training image: 96% accuracy
+* Best test result: 95% accuracy
+* Worst test result: 76% accuracy
 
 Wow, it ran for 64,906,910 iterations.
 Each iteration was fairly fast but dang.
@@ -48,10 +48,10 @@ However, we can see that it had a really difficult time with background elements
 
 ### Attempt 5
 
-Kernel = Poly
-Testing on training image: 95% accuracy
-Best test result: 95% accuracy
-Worst test result: 75% accuracy
+* Kernel = Poly
+* Testing on training image: 95% accuracy
+* Best test result: 95% accuracy
+* Worst test result: 75% accuracy
 
 Wow, and I thought linear took a long time.
 1,167,284,911 iterations.
@@ -62,10 +62,10 @@ Due to long run time and mediocre performance, linear looks like the winner.
 
 ### Attempt 6
 
-Kernel = Sigmoid
-Testing on training image: 54% accuracy
-Best test result: 49% accuracy
-Worst test result: 16% accuracy
+* Kernel = Sigmoid
+* Testing on training image: 54% accuracy
+* Best test result: 49% accuracy
+* Worst test result: 16% accuracy
 
 Wow, sigmoid was crazy fast.
 8,116 iterations.
